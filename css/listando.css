@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    width: 80%;
+    background-color: #408bfb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 24px 0;
+    margin-top: 30px;
+    border-radius: 30px;
+    margin-bottom: 40px;
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    font-size: 40px;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+h1 {
+    color: #eeeeef;
+    font-size: 28px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+h1:hover {
+    transform: scale(1.05);
+}
+
+/* Estilos limpos e minimalistas para a tabela */
+.conteiner-tabela {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 30px;
+    margin-top: 40px;
+}
+
+.tabela-simples th {
+    color: #6c757d;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 15px;
+}
+
+.tabela-simples td {
+    color: #212529;
+    vertical-align: middle;
+    padding: 15px 10px;
+    border-bottom: 1px solid #f8f9fa;
+}
+
+.btn-novo-produto {
+    background-color: #28a745;
+    color: white;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-novo-produto:hover {
+    background-color: #218838;
+    color: white;
+}
+
+.btn-voltar-cadastro {
+    background-color: #6c757d;
+    color: white;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-voltar-cadastro:hover {
+    background-color: #5a6268;
+    color: white;
+}

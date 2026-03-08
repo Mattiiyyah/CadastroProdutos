@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listagem de Produtos</title>
+
+    <!-- Bootstrap CSS (Para a estrutura do Grid) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="css/listando.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="icon" href="imagem/produtos.png">
+
+
+</head>
+
+<body>
+    <!-- Inicio do cabecalho  -->
+    <header>
+        <nav>
+            <span class="logo">📝</span>
+            <h1>Listagem de Produtos</h1>
+        </nav>
+    </header>
+    <!-- Fim do cabecalho -->
+
+    <main class="container">
+
+        <h2 class="">Verifique os produtos abaixo: </h2>
+
+        <div>
+
+            <div class="conteiner-tabela">
+
+                <!-- Cabeçalho da tabela com o botão -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="h4 mb-0 fw-bold">Produtos</h2>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="cadastro.html" class="btn-voltar-cadastro">Voltar para Cadastro</a>
+                        <a href="cadastro.html" class="btn-novo-produto">Novo Produto</a>
+                    </div>
+                </div>
+
+                <!-- Tabela Minimalista -->
+                <div class="table-responsive">
+                    <table class="table tabela-simples mb-0">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Descrição</th>
+                                <th>Valor</th>
+                                <th>Disponível para venda</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaProdutos">
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="mensagemVazio" class="text-center text-muted mt-4">
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal de Edição de Produto -->
+    <div class="modal fade" id="modalEditarProduto" tabindex="-1" aria-labelledby="modalEditarProdutoLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="modalEditarProdutoLabel">Detalhes do Produto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formEditarProduto">
+                        <div class="mb-3">
+                            <label for="editNome" class="form-label text-muted small fw-bold">NOME</label>
+                            <input type="text" class="form-control bg-light" id="editNome">
+                        </div>
+                        <div class="mb-3">
+                            <label for="editDescricao" class="form-label text-muted small fw-bold">DESCRIÇÃO</label>
+                            <textarea class="form-control bg-light" id="editDescricao" rows="3"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="editValor" class="form-label text-muted small fw-bold">VALOR</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">R$</span>
+                                    <input type="text" class="form-control bg-light border-start-0 ps-0" id="editValor">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editDisponivel"
+                                    class="form-label text-muted small fw-bold">DISPONÍVEL</label>
+                                <div class="mt-2">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="editDisponivel"
+                                            id="editDisponivelSim" value="sim">
+                                        <label class="form-check-label" for="editDisponivelSim">Sim</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="editDisponivel"
+                                            id="editDisponivelNao" value="nao">
+                                        <label class="form-check-label" for="editDisponivelNao">Não</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-success rounded-pill px-4"
+                        onclick="listando.salvarEdicao()">Salvar</button>
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Fechar
+                        Visualização</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Exclusão de Produto -->
+    <div class="modal fade" id="modalExcluirProduto" tabindex="-1" aria-labelledby="modalExcluirProdutoLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold text-danger" id="modalExcluirProdutoLabel">Excluir Produto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-1">Tem certeza que deseja excluir este produto do sistema?</p>
+                    <p class="fw-bold fs-5 text-dark" id="nomeProdutoExclusao"></p>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-danger rounded-pill px-4" id="btnConfirmarExclusao"
+                        onclick="listando.exclusaoProduto()">Excluir</button>
+                    <button type="button" class="btn btn-secondary rounded-pill px-4"
+                        data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (Apenas a importação resolvia o erro do Modal) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+
+    <!-- Script principal de JavaScript -->
+    <script src="js/ListandoProdutos.js"></script>
+    <script src="js/footer.js"></script>
+</body>
+
+</html>

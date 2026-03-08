@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Centraliza verticalmente e horizontalmente */
+    min-height: 100vh;
+}
+
+.container-inicio {
+    width: 100%;
+    max-width: 600px;
+    padding: 50px 40px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    margin: 20px;
+}
+
+.icone-destaque {
+    font-size: 60px;
+    display: block;
+    cursor: default;
+    margin-bottom: 20px;
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.apresentacao h1 {
+    color: #2c3e50;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.apresentacao p {
+    color: #4a5568;
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.apresentacao .assinatura {
+    font-size: 14px;
+    color: #a0aec0;
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+.apresentacao .assinatura strong {
+    color: #718096;
+}
+
+.btn-iniciar {
+    display: inline-block;
+    padding: 16px 32px;
+    background-color: #fac553;
+    color: #2c3e50;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 12px rgba(250, 197, 83, 0.3);
+}
+
+.btn-iniciar:hover {
+    background-color: #f6b324;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(250, 197, 83, 0.4);
+}
+
+.btn-iniciar:active {
+    transform: translateY(0);
+}
